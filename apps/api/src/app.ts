@@ -2,6 +2,7 @@ import cors from "@fastify/cors";
 import swagger from "@fastify/swagger";
 import swaggerUi from "@fastify/swagger-ui";
 import Fastify from "fastify";
+import { randomUUID } from "node:crypto";
 import {
   jsonSchemaTransform,
   serializerCompiler,
@@ -17,15 +18,22 @@ import {
 } from "@survey-cores/contracts";
 import { createSql, createSurvey, listSurveys, pingRedis } from "@survey-cores/db";
 import { getApiEnv } from "@survey-cores/env";
+import { createLoggerOptions, registerRequestLogging } from "./logger.js";
 
 export function buildApp() {
   const env = getApiEnv();
   const app = Fastify({
-    logger: true
+    logger: createLoggerOptions(env),
+    disableRequestLogging: true,
+    genReqId: (request) => {
+      const requestId = request.headers["x-request-id"];
+      return typeof requestId === "string" ? requestId : randomUUID();
+    }
   }).withTypeProvider<ZodTypeProvider>();
 
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
+  registerRequestLogging(app);
 
   app.register(cors, {
     origin: env.WEB_ORIGIN

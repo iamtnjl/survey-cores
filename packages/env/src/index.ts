@@ -8,6 +8,7 @@ const optionalUrl = z
 
 const SharedEnvSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
   BACKEND_URL: z.string().url().default("http://localhost:4000"),
   BACKEND_OPENAPI_URL: z.string().url().default("http://localhost:4000/openapi.json")
 });
