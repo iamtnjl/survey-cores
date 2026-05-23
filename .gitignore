@@ -1,0 +1,16 @@
+node_modules
+.pnpm-store
+
+# build outputs
+apps/*/.next
+apps/*/dist
+packages/*/dist
+
+# env files
+.env
+.env.*
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*

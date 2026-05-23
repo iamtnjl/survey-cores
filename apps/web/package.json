@@ -1,0 +1,27 @@
+{
+  "name": "@survey-cores/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@survey-cores/api-client": "workspace:*",
+    "@survey-cores/contracts": "workspace:*",
+    "next": "16.0.0",
+    "react": "^19.0.0",
+    "server-only": "^0.0.1",
+    "react-dom": "^19.0.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.1",
+    "@types/react-dom": "^19.0.1",
+    "typescript": "^5.7.2"
+  }
+}
