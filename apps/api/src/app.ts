@@ -16,8 +16,10 @@ import {
   SurveySchema
 } from "@survey-cores/contracts";
 import { createSql, createSurvey, listSurveys, pingRedis } from "@survey-cores/db";
+import { getApiEnv } from "@survey-cores/env";
 
 export function buildApp() {
+  const env = getApiEnv();
   const app = Fastify({
     logger: true
   }).withTypeProvider<ZodTypeProvider>();
@@ -26,7 +28,7 @@ export function buildApp() {
   app.setSerializerCompiler(serializerCompiler);
 
   app.register(cors, {
-    origin: process.env.WEB_ORIGIN ?? "http://localhost:3000"
+    origin: env.WEB_ORIGIN
   });
 
   app.register(swagger, {
@@ -43,6 +45,8 @@ export function buildApp() {
     routePrefix: "/docs"
   });
 
+  app.get("/openapi.json", async () => app.swagger());
+
   app.get(
     "/health",
     {
@@ -53,8 +57,8 @@ export function buildApp() {
       }
     },
     async () => ({
-      ok: true,
-      service: "api",
+      ok: true as const,
+      service: "api" as const,
       timestamp: new Date().toISOString(),
       redis: await pingRedis()
     })

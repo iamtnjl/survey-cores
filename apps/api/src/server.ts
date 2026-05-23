@@ -1,7 +1,13 @@
 import { buildApp } from "./app.js";
+import { getApiEnv } from "@survey-cores/env";
 
-const port = Number(process.env.PORT ?? 4000);
-const host = process.env.HOST ?? "0.0.0.0";
+const { port, host } = (() => {
+  const env = getApiEnv();
+  return {
+    port: env.PORT,
+    host: env.HOST
+  };
+})();
 const app = buildApp();
 
 try {

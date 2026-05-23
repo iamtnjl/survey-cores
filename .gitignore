@@ -5,10 +5,14 @@ node_modules
 apps/*/.next
 apps/*/dist
 packages/*/dist
+*.tsbuildinfo
 
 # env files
 .env
 .env.*
+!.env.example
+!apps/*/.env.example
+!packages/*/.env.example
 
 # logs
 npm-debug.log*

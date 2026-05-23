@@ -1,6 +1,7 @@
 import Redis from "ioredis";
+import { getApiEnv } from "@survey-cores/env";
 
-export function createRedis(redisUrl = process.env.REDIS_URL) {
+export function createRedis(redisUrl = getApiEnv().REDIS_URL) {
   if (!redisUrl) {
     return null;
   }

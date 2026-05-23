@@ -9,7 +9,7 @@ export async function getSurveysAction() {
   const { data, error } = await client.GET("/surveys");
 
   if (error) {
-    throw new Error(error.message);
+    throw new Error("Failed to load surveys");
   }
 
   return SurveyListSchema.parse(data);
@@ -34,7 +34,7 @@ export async function createSurveyAction(formData: FormData) {
   });
 
   if (error) {
-    throw new Error(error.message);
+    throw new Error("Failed to create survey");
   }
 
   revalidatePath("/");

@@ -3,17 +3,22 @@
   "private": true,
   "packageManager": "pnpm@9.15.3",
   "scripts": {
-    "dev": "pnpm --parallel --filter @survey-cores/api --filter @survey-cores/web run dev",
-    "dev:api": "pnpm --filter @survey-cores/api dev",
-    "dev:web": "pnpm --filter @survey-cores/web dev",
+    "dev": "dotenv -e .env -- pnpm --parallel --filter @survey-cores/api --filter @survey-cores/web run dev",
+    "dev:api": "dotenv -e .env -- pnpm --filter @survey-cores/api dev",
+    "dev:web": "dotenv -e .env -- pnpm --filter @survey-cores/web dev",
     "build": "pnpm -r run build",
     "lint": "pnpm -r run lint",
     "typecheck": "pnpm -r run typecheck",
-    "generate:openapi": "pnpm --filter @survey-cores/api-client generate",
+    "contracts:build": "pnpm --filter @survey-cores/contracts build",
+    "contracts:generate": "dotenv -e .env -- pnpm --filter @survey-cores/api-client generate",
+    "contracts:refresh": "pnpm contracts:build && pnpm contracts:generate && pnpm typecheck",
+    "generate:openapi": "pnpm contracts:generate",
+    "db:migrate": "dotenv -e .env -- pnpm --filter @survey-cores/db migrate",
     "clean": "pnpm -r exec rm -rf node_modules dist .next"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
-    "typescript": "^5.7.2"
+    "dotenv-cli": "^7.4.4",
+    "typescript": "^6.0.3"
   }
 }

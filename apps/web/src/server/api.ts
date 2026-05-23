@@ -1,13 +1,10 @@
 import "server-only";
 
 import { createApiClient } from "@survey-cores/api-client";
+import { getWebEnv } from "@survey-cores/env";
 
 export function getApiClient() {
-  const baseUrl = process.env.BACKEND_URL;
-
-  if (!baseUrl) {
-    throw new Error("BACKEND_URL is required");
-  }
+  const { BACKEND_URL: baseUrl } = getWebEnv();
 
   return createApiClient(baseUrl, {
     headers: {

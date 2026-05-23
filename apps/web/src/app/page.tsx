@@ -1,7 +1,9 @@
 import { createSurveyAction, getSurveysAction } from "../server/actions/surveys";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
-  const surveys = await getSurveysAction();
+  const surveys = await getSurveysAction().catch(() => ({ data: [] }));
 
   return (
     <main className="shell">
