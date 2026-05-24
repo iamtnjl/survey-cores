@@ -53,3 +53,7 @@ This builds the shared contract package, regenerates `packages/api-client/src/ge
 - `BACKEND_URL` is read by the Next.js server only through `@survey-cores/env`.
 - `DATABASE_URL` should point at Neon Postgres.
 - `REDIS_URL` should point at your Redis instance.
+
+## Documentation
+
+Full implementation docs and feature PRDs live in [`docs`](./docs/README.md).
